@@ -149,8 +149,8 @@ static GrB_Info adapter_CFL_init_outputs(void) {
 // this should be called after adapter_CFL_adv_init_outputs
 static GrB_Info adapter_CFL_run(void) {
     // the graph size is derived from the adjacency matrices by the new signature
-    TRY(LAGraph_CFL_reachability_RSM(state.reachable, state.adj_matrices, &state.rsm, state.sources,
-                                     state.sources_num, state.batch_terminal_transitions, state.msg));
+    TRY(LAGraph_CFL_reachability_RSM(state.reachable, state.adj_matrices, &state.rsm, state.sources, state.sources_num,
+                                     state.batch_terminal_transitions, state.msg));
 
     return GrB_SUCCESS;
 }

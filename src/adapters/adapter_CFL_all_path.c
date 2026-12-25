@@ -70,8 +70,7 @@ static GrB_Info adapter_CFL_init_outputs(void) {
 static GrB_Info adapter_CFL_run(void) {
     TRY(LAGraph_CFL_AllPaths(state.outputs, &state.all_path_type, state.adj_matrices, state.terms_count,
                              state.nonterms_count, state.rules, state.rules_count,
-                             state.use_cfpq ? LAGRAPH_CFL_ALLPATHS_MODE_CORE
-                                            : LAGRAPH_CFL_ALLPATHS_MODE_POSTPROCESSING,
+                             state.use_cfpq ? LAGRAPH_CFL_ALLPATHS_MODE_CORE : LAGRAPH_CFL_ALLPATHS_MODE_POSTPROCESSING,
                              state.msg));
 
     return GrB_SUCCESS;

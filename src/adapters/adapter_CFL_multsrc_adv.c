@@ -170,9 +170,9 @@ static GrB_Info adapter_CFL_multsrc_adv_init_outputs(void) {
 static GrB_Info adapter_CFL_multsrc_adv_run(void) {
     // the new signature queries a single nonterminal; the adapter only
     // ever reads the start nonterminal (index 0)
-    TRY(LAGraph_CFL_reachability_multsrc_advanced(&state.output, state.adj_matrices, state.srcs,
-                                                  state.source_count, 0, state.symbols_amount, state.rules,
-                                                  state.rules_count, state.optimizations, state.msg));
+    TRY(LAGraph_CFL_reachability_multsrc_advanced(&state.output, state.adj_matrices, state.srcs, state.source_count, 0,
+                                                  state.symbols_amount, state.rules, state.rules_count,
+                                                  state.optimizations, state.msg));
 
     return GrB_SUCCESS;
 }
