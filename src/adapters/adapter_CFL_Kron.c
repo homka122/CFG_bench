@@ -135,8 +135,9 @@ static GrB_Info adapter_CFL_init_outputs(void) {
 //
 // this should be called after adapter_CFL_init_outputs
 static GrB_Info adapter_CFL_run(void) {
-    TRY(LAGraph_CFL_AllPaths_Kronecker(&state.M_intersect, state.outputs, state.adj_matrices,
-                                       (int64_t)state.rsm.terminal_count, &state.rsm, state.msg));
+    // the terminal count is derived from the RSM by the new signature
+    TRY(LAGraph_CFL_AllPaths_Kronecker(&state.M_intersect, state.outputs, state.adj_matrices, &state.rsm,
+                                       state.msg));
 
     return GrB_SUCCESS;
 }
