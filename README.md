@@ -74,8 +74,8 @@ Example:
 
 - Linux: the benchmark reads peak memory from `/proc/self/status` and uses `malloc_trim`
 - GCC 13 or newer, GNU Make and CMake 3.20 or newer (CI uses Ubuntu 24.04)
-- [SuiteSparse:GraphBLAS](https://github.com/DrTimothyAldenDavis/GraphBLAS) v10.5.1
-- [LAGraph](https://github.com/SparseLinearAlgebra/LAGraph) from the `homka122/all_algorithms_benchmark` branch
+- [SuiteSparse:GraphBLAS](https://github.com/DrTimothyAldenDavis/GraphBLAS) v10.5.3
+- [LAGraph](https://github.com/SparseLinearAlgebra/LAGraph) from the `cfl-r/all-algorithms` branch (the head of the CFL-r consolidation PR)
 - [uv](https://docs.astral.sh/uv/) with Python 3.11 to 3.13, to download graphs and run the linters
 
 ## Usage
@@ -84,16 +84,16 @@ Example:
     ```bash
     git clone https://github.com/DrTimothyAldenDavis/GraphBLAS.git
     cd GraphBLAS
-    git checkout v10.5.1
+    git checkout v10.5.3
     make
     sudo make install
     cd ..
     ```
-2. Install **LAGraph** from the benchmark branch:
+2. Install **LAGraph** from the `cfl-r/all-algorithms` branch:
     ```bash
     git clone https://github.com/SparseLinearAlgebra/LAGraph.git
     cd LAGraph
-    git switch homka122/all_algorithms_benchmark
+    git switch cfl-r/all-algorithms
     make
     sudo make install
     cd ..

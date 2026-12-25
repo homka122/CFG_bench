@@ -29,7 +29,8 @@ For questions you can also write to [@homka122](https://t.me/homka122) on Telegr
 
 The algorithms themselves live in LAGraph. Changes to them go to the
 [LAGraph](https://github.com/SparseLinearAlgebra/LAGraph) repository, and CFG_bench
-is built against the `homka122/all_algorithms_benchmark` branch.
+is built against the `cfl-r/all-algorithms` branch (the head of the CFL-r
+consolidation PR).
 
 ## Adding an algorithm
 

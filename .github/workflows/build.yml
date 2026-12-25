@@ -8,9 +8,9 @@ on:
 
 env:
     GRAPHBLAS_REPOSITORY: https://github.com/DrTimothyAldenDavis/GraphBLAS.git
-    GRAPHBLAS_REF: afbe9aaefe5df7632ca82b478d65d0f6c1e14db0
+    GRAPHBLAS_REF: 7d4d263278f6583806c77e6e70a0a43c4a4dc723
     LAGRAPH_REPOSITORY: https://github.com/SparseLinearAlgebra/LAGraph.git
-    LAGRAPH_REF: homka122/all_algorithms_benchmark
+    LAGRAPH_REF: cfl-r/all-algorithms
 
 jobs:
     lint:
@@ -67,7 +67,7 @@ jobs:
                   path: LAGraph
                   key: ${{ runner.os }}-${{ runner.arch }}-lagraph-${{ env.GRAPHBLAS_REF }}-${{ steps.dependency-revisions.outputs.lagraph }}
 
-            - name: Build LAGraph benchmark branch
+            - name: Build LAGraph
               if: steps.cache-lagraph.outputs.cache-hit != 'true'
               run: |
                   sudo make -C GraphBLAS install
