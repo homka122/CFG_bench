@@ -117,12 +117,12 @@ static GrB_Info adapter_CFL_all_path_adv_prepare(const ParserResult *parser_resu
                                               .indexed = 0,
                                               .indexed_count = 0};
         if (rule.first != -1 && list.symbols[rule.first].is_indexed) {
-            rules_EWCNF[i].indexed |= LAGraph_EWNCF_INDEX_NONTERM;
+            rules_EWCNF[i].indexed |= LAGraph_EWCNF_INDEX_NONTERM;
         }
         if (rule.second != -1 && list.symbols[rule.second].is_indexed)
-            rules_EWCNF[i].indexed |= LAGraph_EWNCF_INDEX_PROD_A;
+            rules_EWCNF[i].indexed |= LAGraph_EWCNF_INDEX_PROD_A;
         if (rule.third != -1 && list.symbols[rule.third].is_indexed)
-            rules_EWCNF[i].indexed |= LAGraph_EWNCF_INDEX_PROD_B;
+            rules_EWCNF[i].indexed |= LAGraph_EWCNF_INDEX_PROD_B;
         if (rules_EWCNF[i].indexed != 0) {
             rules_EWCNF[i].indexed_count = graph.block_count;
         }
@@ -151,8 +151,8 @@ static GrB_Info adapter_CFL_all_path_adv_init_outputs() {
 //
 // this should be called after adapter_CFL_all_path_adv_init_outputs
 static GrB_Info adapter_CFL_all_path_adv_run() {
-    TRY(LAGraph_CFL_AllPaths_adv(state.outputs, &state.all_path_type, state.adj_matrices, state.symbols_amount,
-                                 state.rules, state.rules_count, state.msg, state.optimizations));
+    TRY(LAGraph_CFL_AllPaths_advanced(state.outputs, &state.all_path_type, state.adj_matrices, state.symbols_amount,
+                                      state.rules, state.rules_count, state.optimizations, state.msg));
 
     return GrB_SUCCESS;
 }
@@ -181,7 +181,7 @@ static size_t adapter_CFL_all_path_adv_get_result() {
 //
 // this should be called after each run of the algorithm
 static GrB_Info adapter_CFL_all_path_adv_free_outputs() {
-    LAGraph_CFL_AllPaths_adv_free_outputs(state.outputs, state.symbols_amount, &state.all_path_type);
+    LAGraph_CFL_AllPaths_advanced_free_outputs(state.outputs, state.symbols_amount, &state.all_path_type);
 
     return GrB_SUCCESS;
 }

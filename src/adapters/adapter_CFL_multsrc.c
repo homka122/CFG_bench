@@ -20,7 +20,7 @@
 // inner state of the adapter
 typedef struct {
     GrB_Matrix *adj_matrices;
-    GrB_Matrix *outputs;
+    GrB_Matrix output; // created by the algorithm: output[s, v] <=> v is reachable from the source s
     LAGraph_rule_WCNF *rules;
     GrB_Index *srcs;
     size_t source_count;
@@ -69,12 +69,12 @@ static GrB_Info adapter_CFL_prepare(const ParserResult *parser_result, void *pre
     return GrB_SUCCESS;
 }
 
-// initialize output matrices
+// initialize output matrix
 //
 // this should be called before each run of the algorithm
 static GrB_Info adapter_CFL_init_outputs(void) {
-    TRY(adapter_CFL_init_outputs_common(&state.outputs, state.nonterms_count, state.graph_size, state.msg));
-
+    // the new signature creates the output matrix itself; the handle must be NULL on entry
+    state.output = NULL;
     return GrB_SUCCESS;
 }
 
@@ -82,7 +82,9 @@ static GrB_Info adapter_CFL_init_outputs(void) {
 //
 // this should be called after adapter_CFL_adv_init_outputs
 static GrB_Info adapter_CFL_run(void) {
-    TRY(LAGraph_CFL_reachability_multsrc(state.outputs, state.adj_matrices, state.srcs, state.source_count,
+    // the new signature queries a single nonterminal; the adapter only
+    // ever reads the start nonterminal (index 0)
+    TRY(LAGraph_CFL_reachability_multsrc(&state.output, state.adj_matrices, state.srcs, state.source_count, 0,
                                          state.terms_count, state.nonterms_count, state.rules, state.rules_count,
                                          state.msg));
 
@@ -104,17 +106,17 @@ static size_t adapter_CFL_get_result(void) {
     GrB_Index result = 0;
 
     GrB_Index size = 0;
-    TRY(GrB_Matrix_ncols(&size, state.outputs[0]));
+    TRY(GrB_Matrix_ncols(&size, state.output));
     GrB_Vector result_vec = NULL;
     TRY(GrB_Vector_new(&result_vec, GrB_BOOL, size));
 
     GrB_Index nnz = 0;
-    TRY(GrB_Matrix_nvals(&nnz, state.outputs[0]));
+    TRY(GrB_Matrix_nvals(&nnz, state.output));
 
     GrB_Index *rows = calloc(nnz, sizeof(GrB_Index));
     GrB_Index *cols = calloc(nnz, sizeof(GrB_Index));
     bool *values = calloc(nnz, sizeof(GrB_Index));
-    TRY(GrB_Matrix_extractTuples_BOOL(rows, cols, values, &nnz, state.outputs[0]));
+    TRY(GrB_Matrix_extractTuples_BOOL(rows, cols, values, &nnz, state.output));
 
     for (size_t i = 0; i < nnz; i++) {
         rows[i] = 0;
@@ -132,11 +134,11 @@ static size_t adapter_CFL_get_result(void) {
     return result;
 }
 
-// free output matrices
+// free the output matrix
 //
 // this should be called after each run of the algorithm
 static GrB_Info adapter_CFL_free_outputs(void) {
-    TRY(adapter_CFL_free_outputs_common(&state.outputs, state.nonterms_count, state.msg));
+    TRY(GrB_Matrix_free(&state.output));
 
     return GrB_SUCCESS;
 }
